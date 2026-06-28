@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shopping List</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,Helvetica,sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#d0f7c0,#a9e992);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    min-height:100vh;
+}
+
+.container{
+    width:380px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+.input-box{
+    display:flex;
+    gap:10px;
+}
+
+input{
+    flex:1;
+    padding:12px;
+    border:2px solid #ddd;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    padding:12px 18px;
+    background:#4CAF50;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+}
+
+button:hover{
+    background:#45a049;
+}
+
+ul{
+    list-style:none;
+    margin-top:20px;
+}
+
+li{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    background:#f7f7f7;
+    padding:12px;
+    margin:10px 0;
+    border-radius:8px;
+}
+
+.completed{
+    text-decoration:line-through;
+    color:gray;
+}
+
+.actions button{
+    margin-left:6px;
+    padding:6px 10px;
+    font-size:14px;
+}
+
+.doneBtn{
+    background:#b2f18b;
+}
+
+.deleteBtn{
+    background:#f44336;
+}
+
+.doneBtn:hover{
+    background:#4ce81c;
+}
+
+.deleteBtn:hover{
+    background:#d32f2f;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+    <h1>🛒 Shopping List</h1>
+
+    <div class="input-box">
+        <input type="text" id="itemInput" placeholder="Add an item...">
+        <button onclick="addItem()">Add</button>
+    </div>
+
+    <ul id="shoppingList"></ul>
+</div>
+
+<script>
+
+let items = JSON.parse(localStorage.getItem("shoppingList")) || [];
+
+function saveItems(){
+    localStorage.setItem("shoppingList", JSON.stringify(items));
+}
+
+function renderList(){
+
+    const list = document.getElementById("shoppingList");
+    list.innerHTML="";
+
+    items.forEach((item,index)=>{
+
+        const li=document.createElement("li");
+
+        const span=document.createElement("span");
+        span.textContent=item.name;
+
+        if(item.completed){
+            span.classList.add("completed");
+        }
+
+        const actions=document.createElement("div");
+        actions.className="actions";
+
+        const doneBtn=document.createElement("button");
+        doneBtn.textContent=item.completed ? "Undo":"Done";
+        doneBtn.className="doneBtn";
+
+        doneBtn.onclick=()=>{
+            items[index].completed=!items[index].completed;
+            saveItems();
+            renderList();
+        };
+
+        const deleteBtn=document.createElement("button");
+        deleteBtn.textContent="Delete";
+        deleteBtn.className="deleteBtn";
+
+        deleteBtn.onclick=()=>{
+            items.splice(index,1);
+            saveItems();
+            renderList();
+        };
+
+        actions.appendChild(doneBtn);
+        actions.appendChild(deleteBtn);
+
+        li.appendChild(span);
+        li.appendChild(actions);
+
+        list.appendChild(li);
+
+    });
+
+}
+
+function addItem(){
+
+    const input=document.getElementById("itemInput");
+    const text=input.value.trim();
+
+    if(text===""){
+        alert("Please enter an item.");
+        return;
+    }
+
+    items.push({
+        name:text,
+        completed:false
+    });
+
+    input.value="";
+    saveItems();
+    renderList();
+
+}
+
+document.getElementById("itemInput").addEventListener("keypress",function(e){
+    if(e.key==="Enter"){
+        addItem();
+    }
+});
+
+renderList();
+
+</script>
+
+</body>
+</html>

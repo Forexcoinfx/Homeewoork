@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Random Number Stop/Start</title>
+
+<style>
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, sans-serif;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: linear-gradient(135deg, #4facfe, #00f2fe);
+    }
+
+    .container {
+        text-align: center;
+    }
+
+    h1 {
+        color: white;
+        margin-bottom: 25px;
+    }
+
+    #number {
+        width: 180px;
+        height: 180px;
+        margin: auto;
+        border-radius: 20px;
+        background: white;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 70px;
+        font-weight: bold;
+        cursor: pointer;
+        user-select: none;
+        transition: transform 0.2s;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.25);
+    }
+
+    #number:hover {
+        transform: scale(1.05);
+    }
+
+    p {
+        color: white;
+        margin-top: 20px;
+        font-size: 18px;
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>🎲 Random Number Generator</h1>
+
+    <div id="number">1</div>
+
+    <p>Click the number to Start / Stop</p>
+</div>
+
+<script>
+const numberBox = document.getElementById("number");
+
+let interval;
+let running = true;
+
+function randomNumber() {
+    numberBox.textContent = Math.floor(Math.random() * 10) + 1;
+}
+
+function startChanging() {
+    interval = setInterval(randomNumber, 100);
+}
+
+startChanging();
+
+numberBox.addEventListener("click", () => {
+    if (running) {
+        clearInterval(interval);
+    } else {
+        startChanging();
+    }
+
+    running = !running;
+});
+</script>
+
+</body>
+</html>

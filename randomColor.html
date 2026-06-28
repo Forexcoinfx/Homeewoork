@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Background Color Changer</title>
+
+<style>
+    *{
+        margin:0;
+        padding:0;
+        box-sizing:border-box;
+        font-family:Arial, Helvetica, sans-serif;
+    }
+
+    body{
+        height:100vh;
+        display:flex;
+        justify-content:center;
+        align-items:center;
+        flex-direction:column;
+        background:#3498db;
+        transition:background-color 0.6s ease;
+    }
+
+    h1{
+        color:white;
+        margin-bottom:20px;
+        text-shadow:2px 2px 5px black;
+    }
+
+    #colorCode{
+        color:white;
+        font-size:22px;
+        margin-bottom:25px;
+        background:rgba(255,255,255,0.2);
+        padding:10px 20px;
+        border-radius:10px;
+    }
+
+    button{
+        padding:15px 35px;
+        font-size:18px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        background:white;
+        color:#333;
+        font-weight:bold;
+        transition:0.3s;
+    }
+
+    button:hover{
+        transform:scale(1.08);
+        background:#f1f1f1;
+    }
+</style>
+</head>
+<body>
+
+<h1>🎨 Background Color Changer</h1>
+
+<div id="colorCode">Current Color: #3498DB</div>
+
+<button onclick="changeColor()">Change Color</button>
+
+<script>
+function randomColor() {
+    let letters = "0123456789ABCDEF";
+    let color = "#";
+
+    for (let i = 0; i < 6; i++) {
+        color += letters[Math.floor(Math.random() * 16)];
+    }
+
+    return color;
+}
+
+function changeColor() {
+    const newColor = randomColor();
+
+    document.body.style.backgroundColor = newColor;
+    document.getElementById("colorCode").textContent =
+        "Current Color: " + newColor;
+}
+</script>
+
+</body>
+</html>
